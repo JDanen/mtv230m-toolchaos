@@ -28,5 +28,18 @@ set(FLAG_XRAM_LOC "--xram-loc ${XRAM_LOCATION}")
 # these should, in theory, be the same for any build type you could care about
 set(CMAKE_C_FLAGS_INIT "${FLAG_CPU_TYPE} ${FLAG_IRAM_SIZE} ${FLAG_XRAM_SIZE} ${FLAG_XRAM_LOC}")
 
+# config-specific flags, in theory, will be concatted to CMAKE_C_FLAGS
 # debug-specific flags
 set(CMAKE_C_FLAGS_DEBUG_INIT "--debug")
+# release-specific flags
+set(CMAKE_C_FLAGS_RELEASE_INIT "") #probably some sort of optimization, idk
+
+# # Non-changing debugger flags
+set(FLAG_SIM_CPU_TYPE "-cpu C51")   # used by the simulator, CMOS version of 8051
+set(FLAG_SIM_CPU_FREQ "-X ${CPU_FREQ_HZ}")
+set(SDCDB_DEFAULT_FLAGS "${FLAG_SIM_CPU_TYPE} ${FLAG_SIM_CPU_FREQ}")
+
+
+
+
+
